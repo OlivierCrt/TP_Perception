@@ -47,22 +47,22 @@ def transform_and_draw_model(edges_Ro, intrinsic, extrinsic, fig_axis):
 
 def perspective_projection(intrinsic, P_c):
     # ***************************************************** #
-    # A COMPLETER.                                          #
-    # Fonction utile disponible :                           #
-    #   np.dot                                              #
-    # Input:                                                #
-    #   intrinsic : ndarray[3x3] - parametres intrinseques  #
-    #   P_c : ndarray[Nx3],                                 #
-    #         N = nombre de points à transformer            #
-    #         3 = (X, Y, Z) les coordonnees des points      #
-    # Output:                                               #
-    #   u, v : deux ndarray[N] contenant les                #
-    #          coordonnees Ri des points P_c transformes    #
+    # Input:
+    #   intrinsic : ndarray[3x3] - matrice des intrinseques
+    #   P_c : ndarray[Nx3] - coordonnées des points dans Rc
+    # Output:
+    #   u, v : ndarray[N] - coordonnées des points projetés
     # ***************************************************** #
-
-    u, v = 0, 0  # A remplacer
-
+    
+    # Transformation 3D -> 2D homogène
+    P_img = np.dot(intrinsic, P_c.T)   # (3x3) * (3xN) = (3xN)
+    
+    # Normalisation par Z pour obtenir les coordonnées pixels
+    u = P_img[0, :] / P_img[2, :]
+    v = P_img[1, :] / P_img[2, :]
+    
     return u, v
+
 
 
 def calculate_normal_vector(p1_Ri, p2_Ri, intrinsic):

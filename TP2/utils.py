@@ -161,7 +161,7 @@ def select_segments():
                                                      Rc_to_Rc2_matrix
 
 def plot_3d_model(model, fig):
-    ax = Axes3D(fig)
+    ax = fig.add_subplot(111,projection="3d")
 
     lines = []
     for idx in range(model.shape[0]):
